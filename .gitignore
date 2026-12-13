@@ -1,0 +1,15 @@
+# hugo
+public/
+resources/_gen/
+.hugo_build.lock
+
+# local reference copy of another site (not part of this site)
+_EXAMPLE1/
+
+# leftovers from the Pelican sketch
+venv/
+__pycache__/
+
+# general
+.DS_Store
+Thumbs.db
