@@ -37,10 +37,9 @@ macOS (arm64/Intel): `brew install hugo`, or unpack the universal `.pkg`:
 | Path | What |
 | --- | --- |
 | `hugo.yaml` | site title, landing-page intro, nav menu, social icons |
-| `content/projects.md` + `data/projects.yaml` | project links (edit the YAML) |
+| `content/projects/` | one page per project (e.g. `waypoints.md`); `_index.md` is the list page |
 | `content/cv.md`, `content/papers.md`, `content/posts/` | stub sections, `draft: true` for now |
-| `layouts/_shortcodes/projects.html` | renders the project list |
-| `assets/css/extended/custom.css` | small style tweaks on top of PaperMod |
+| `assets/css/extended/` | (optional) style tweaks on top of PaperMod |
 | `archetypes/default.md` | template for `make post NAME=...` |
 | `themes/PaperMod/` | theme (git submodule; `make update-theme`) |
 

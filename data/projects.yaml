@@ -1,8 +1,0 @@
-# Project list rendered on /projects/ (via the `projects` shortcode).
-# One entry per project. Only `name` is required; `url`, `repo` and
-# `description` are optional (no `url` shows "coming soon").
-# `description` may contain Markdown.
-- name: Waypoints
-  # url: https://...        # link to the app, once it's up
-  # repo: https://github.com/naughtont3/...
-  description: Places you aim for and check off along the way.

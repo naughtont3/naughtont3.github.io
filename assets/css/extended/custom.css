@@ -1,3 +1,0 @@
-/* Site-specific tweaks. PaperMod bundles every file in assets/css/extended/. */
-.project-list li { margin-bottom: 0.75rem; }
-.project-desc { color: var(--secondary); }
