@@ -1,0 +1,45 @@
+baseURL: https://naughtont3.github.io/
+locale: en-us
+title: Thomas Naughton
+theme: PaperMod
+
+enableRobotsTXT: true
+pagination:
+  pagerSize: 10
+
+params:
+  env: production          # enables SEO/OpenGraph meta
+  description: Personal homepage of Thomas Naughton
+  author: Thomas Naughton
+  defaultTheme: auto       # light/dark follows the OS; toggle in header
+  mainSections: [posts]    # blog posts are listed on the home page (once there are any)
+
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+
+  # Landing page intro
+  homeInfoParams:
+    Title: Thomas Naughton
+    Content: Welcome.
+
+  socialIcons:
+    - name: github
+      url: https://github.com/naughtont3
+
+# Top navigation. Uncomment entries as sections go live
+# (and set `draft: false` in that page's front matter).
+menu:
+  main:
+    - name: Projects
+      url: /projects/
+      weight: 10
+#    - name: Papers
+#      url: /papers/
+#      weight: 20
+#    - name: CV
+#      url: /cv/
+#      weight: 30
+#    - name: Blog
+#      url: /posts/
+#      weight: 40

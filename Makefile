@@ -1,80 +1,47 @@
-PY?=
-PELICAN?=pelican
-PELICANOPTS=
+HUGO ?= hugo
 
-BASEDIR=$(CURDIR)
-INPUTDIR=$(BASEDIR)/content
-OUTPUTDIR=$(BASEDIR)/output
-CONFFILE=$(BASEDIR)/pelicanconf.py
-PUBLISHCONF=$(BASEDIR)/publishconf.py
-
-GITHUB_PAGES_BRANCH=gh-pages
-GITHUB_PAGES_COMMIT_MESSAGE=Generate Pelican site
-
-
-DEBUG ?= 0
-ifeq ($(DEBUG), 1)
-	PELICANOPTS += -D
-endif
-
-RELATIVE ?= 0
-ifeq ($(RELATIVE), 1)
-	PELICANOPTS += --relative-urls
-endif
-
-SERVER ?= "0.0.0.0"
-
-PORT ?= 0
-ifneq ($(PORT), 0)
-	PELICANOPTS += -p $(PORT)
-endif
-
+.PHONY: help install serve serve-drafts stop build clean post update-theme
 
 help:
-	@echo 'Makefile for a pelican Web site                                           '
-	@echo '                                                                          '
-	@echo 'Usage:                                                                    '
-	@echo '   make html                           (re)generate the web site          '
-	@echo '   make clean                          remove the generated files         '
-	@echo '   make regenerate                     regenerate files upon modification '
-	@echo '   make publish                        generate using production settings '
-	@echo '   make serve [PORT=8000]              serve site at http://localhost:8000'
-	@echo '   make serve-global [SERVER=0.0.0.0]  serve (as root) to $(SERVER):80    '
-	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
-	@echo '   make devserver-global               regenerate and serve on 0.0.0.0    '
-	@echo '   make github                         upload the web site via gh-pages   '
-	@echo '                                                                          '
-	@echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
-	@echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
-	@echo '                                                                          '
+	@echo "Available commands:"
+	@echo "  make install          - Fetch the PaperMod theme (git submodule) and check hugo"
+	@echo "  make serve            - Start Hugo server at http://localhost:1313 (live reload)"
+	@echo "  make serve-drafts     - Same, but also show draft pages/posts"
+	@echo "  make stop             - Stop the running Hugo server"
+	@echo "  make build            - Build the site into public/"
+	@echo "  make clean            - Remove generated files"
+	@echo "  make post NAME=title  - Create a new draft post content/posts/<title>.md"
+	@echo "  make update-theme     - Update PaperMod to its latest commit"
+	@echo ""
+	@echo "Publishing: commit and 'git push' to main -- GitHub Actions builds and deploys."
 
-html:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
-
-clean:
-	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
-
-regenerate:
-	"$(PELICAN)" -r "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+install:
+	git submodule update --init --recursive
+	@command -v $(HUGO) >/dev/null 2>&1 || { \
+		echo "Error: hugo not found. See README.md (install to ~/.local/bin, no sudo)."; \
+		exit 1; \
+	}
+	@$(HUGO) version
 
 serve:
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	$(HUGO) server
 
-serve-global:
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b $(SERVER)
+serve-drafts:
+	$(HUGO) server -D
 
-devserver:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+stop:
+	@echo "Stopping Hugo server..."
+	@pkill -f "hugo server" || echo "No Hugo server found running"
 
-devserver-global:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b 0.0.0.0
+build:
+	$(HUGO) --gc --minify
 
-publish:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
+clean:
+	rm -rf public resources/_gen .hugo_build.lock
 
-github: publish
-	ghp-import -m "$(GITHUB_PAGES_COMMIT_MESSAGE)" -b $(GITHUB_PAGES_BRANCH) "$(OUTPUTDIR)" --no-jekyll
-	git push origin $(GITHUB_PAGES_BRANCH)
+post:
+	@test -n "$(NAME)" || { echo "Usage: make post NAME=my-post-title"; exit 1; }
+	$(HUGO) new content posts/$(NAME).md
 
-
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish github
+update-theme:
+	git submodule update --remote themes/PaperMod
