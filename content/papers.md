@@ -5,5 +5,6 @@ hideMeta: true
 ShowPostNavLinks: false
 ---
 
-*Coming soon.* (A `data/papers.yaml` list plus a shortcode like
-`layouts/_shortcodes/projects.html` works well here.)
+*Coming soon.* (Either list papers right here in Markdown, or turn this
+into a `content/papers/` section with one page per paper, like Projects.)
+
