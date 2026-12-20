@@ -6,6 +6,8 @@ weight: 10
 
 *Places you aim for and check off along the way.*
 
+**[▶ Try Waypoints](/projects/waypoints/app/)**: opens in your browser, no install.
+
 Waypoints is a simple "bucket list" checklist app. Each bucket list is a
 *campaign* (for example, every Tennessee state park), and you mark each place
 as done, starred as a next target, or still to go.
