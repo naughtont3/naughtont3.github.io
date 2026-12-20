@@ -21,7 +21,8 @@ as done, starred as a next target, or still to go.
   Plains, Central, East, Alaska, Hawaii & Islands) or by state: pick one from
   the menu or tap a state on the map. Each park shows its state, in the list
   and on the map
-- Visit dates and notes for each place
+- Visit dates and notes for each place, and for national parks a link to
+  the park's page on NPS.gov
 - Progress stays on your device, with a saved file as your backup
 - Works on iPhone as a Home Screen app
 
@@ -71,6 +72,14 @@ To do:
   instead of opening. Your marks are safe; they're stored on the phone. Once
   the app is cached, it will open without a connection after your first visit,
   and start faster.
+
+## Data sources
+
+- US National Parks: the list of parks and the links to each park's page come
+  from the National Park Service's
+  [National Park System](https://www.nps.gov/aboutus/national-park-system.htm)
+  page. Park locations are visitor-center GPS coordinates gathered for this
+  campaign.
 
 ## Links
 
