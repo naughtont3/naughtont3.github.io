@@ -19,8 +19,8 @@ as done, starred as a next target, or still to go.
   and press-and-hold to see names
 - National parks can be zoomed by region (West Coast, Southwest, Rockies &
   Plains, Central, East, Alaska, Hawaii & Islands) or by state: pick one from
-  the menu or tap a state on the map. Each park shows its state, in the list
-  and on the map
+  the menu or tap a state on the map. Each park shows its state in the list
+  and in the map's name pop-up
 - Visit dates and notes for each place, and for each park a link to its
   page on NPS.gov or TNStateParks.com: tap the ↗ arrow in the list, or open
   the park's details
@@ -60,12 +60,6 @@ marked at their main visitor center, which for a few parks (mostly in Alaska)
 is in a nearby town just outside the park. American Samoa and the Virgin
 Islands are shown in small boxes beside Hawaii.
 
-### Versions
-
-- **v2.0.0**: adds the US National Parks campaign (all 64 parks, including
-  Chiricahua, added in October 2026), each marked at its visitor center.
-- **v1.0.0**: Tennessee State Parks and US States campaigns.
-
 To do:
 
 - [ ] Offline support. Right now the app has to load from the web each time,
@@ -73,6 +67,15 @@ To do:
   instead of opening. Your marks are safe; they're stored on the phone. Once
   the app is cached, it will open without a connection after your first visit,
   and start faster.
+
+### Versions
+
+- **v2.0.0**: adds the US National Parks campaign (all 64 parks, including
+  Chiricahua, added in October 2026), each marked at its visitor center.
+  Adds four Tennessee parks (Angel's Hollow, Buffalo River, Clinch River
+  Valley and Dry Branch, for 70 in all) and a link from each park to its page
+  on NPS.gov or TNStateParks.com.
+- **v1.0.0**: Tennessee State Parks and US States campaigns.
 
 ## Data sources
 
