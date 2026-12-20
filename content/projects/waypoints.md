@@ -47,6 +47,8 @@ saved yet. The file is plain JSON, so you can also read it on a computer.
 
 ## Status
 
+Current version: **v1.0.0**
+
 In progress. Tennessee park map positions are approximate.
 
 To do:
