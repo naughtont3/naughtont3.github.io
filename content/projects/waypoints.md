@@ -22,7 +22,8 @@ as done, starred as a next target, or still to go.
   the menu or tap a state on the map. Each park shows its state, in the list
   and on the map
 - Visit dates and notes for each place, and for each park a link to its
-  page on NPS.gov or TNStateParks.com
+  page on NPS.gov or TNStateParks.com: tap the ↗ arrow in the list, or open
+  the park's details
 - Progress stays on your device, with a saved file as your backup
 - Works on iPhone as a Home Screen app
 
