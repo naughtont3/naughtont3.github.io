@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#1d3b2f">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Waypoints</title>
-<meta name="claude:search" content="Waypoints, a personal bucket-list tracker with switchable campaigns such as Tennessee State Parks and US States. Each place can be marked done, starred as a next target, or left to go, in a checklist and on a colored map. Progress is kept on the device and saved to or opened from a JSON file, such as one in iCloud Drive. Like a scratch-off travel map or a park passport.">
+<meta name="claude:search" content="Waypoints, a personal bucket-list tracker with switchable campaigns such as Tennessee State Parks, US National Parks and US States. Each place can be marked done, starred as a next target, or left to go, in a checklist and on a colored map. Progress is kept on the device and saved to or opened from a JSON file, such as one in iCloud Drive. Like a scratch-off travel map or a park passport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -74,6 +74,10 @@ header .dot{background:#6f8f7d}header .dot.done{background:#3fcf7f}header .dot.n
 #map .light .pt{fill:light-dark(#aab4ad,#55685c)}
 #map .pt.done{fill:var(--done)}#map .pt.next{fill:var(--next)}
 #map .hit{fill:transparent;cursor:pointer}
+#map .st.off{opacity:.45}
+#map .isle{fill:var(--land);stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke}
+#map .cap{font:600 6.5px Barlow,sans-serif;fill:var(--mute);pointer-events:none}
+#zooms select{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 8px;font-size:15px;max-width:52vw}
 #map .lbl{font:600 11px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;pointer-events:none}
 #map{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font:600 15px/1.2 Barlow,sans-serif;white-space:nowrap;transform:translate(-50%,-100%);z-index:3;max-width:92%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -108,6 +112,7 @@ ul#list{list-style:none;margin:0;padding:0;background:var(--card);border:1px sol
 .ck[aria-checked=true] span::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 .nm{flex:1;text-align:left;padding:6px 4px;line-height:1.25;border-radius:6px}
 .nm small{display:block;color:var(--mute);font-size:13px}
+.nm .ab{color:var(--mute);font-size:13px;font-weight:600;margin-left:6px;white-space:nowrap}
 li.done .nm b{font-weight:500}
 li.next{background:light-dark(#fff7e0,#2a2512)}
 .star{width:44px;flex:none;display:grid;place-items:center;color:var(--edge)}
@@ -127,7 +132,7 @@ li.next{background:light-dark(#fff7e0,#2a2512)}
 <style>
 .appfoot{font-size:13px;color:var(--mute);text-align:center;padding:24px 16px 8px}
 </style>
-<footer class="wrap appfoot">Waypoints <span id="ver">v1.0.0</span></footer>
+<footer class="wrap appfoot">Waypoints <span id="ver">v2.0.0</span></footer>
 
 <style>
 #sync{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
@@ -180,6 +185,38 @@ const TNP=[
 ["Bicentennial Capitol Mall State Park",36.17,-86.79],["Bledsoe Creek State Park",36.38,-86.36],["Burgess Falls State Park",36.055,-85.60],["Cardwell Mountain State Archaeological Park",35.68,-85.74],["Cedars of Lebanon State Park",36.09,-86.33],["Cordell Hull Birthplace State Park",36.58,-85.13],["Cummins Falls State Park",36.25,-85.57],["David Crockett State Park",35.25,-87.36],["Devil's Backbone State Park",35.59,-87.43],["Dunbar Cave State Park",36.55,-87.31],["Edgar Evins State Park",36.08,-85.83],["Fall Creek Falls State Park",35.66,-85.35],["Fiery Gizzard State Park",35.23,-85.75],["Harpeth River State Park",36.10,-87.10],["Head of the Crow State Park",35.19,-85.92],["Henry Horton State Park",35.59,-86.70],["Johnsonville State Historic Park",36.06,-87.96],["Long Hunter State Park",36.09,-86.55],["Montgomery Bell State Park",36.10,-87.29],["Mousetail Landing State Park",35.66,-88.01],["Old Stone Fort State Park",35.49,-86.10],["Pickett CCC Memorial State Park",36.55,-84.80],["Port Royal State Historic Park",36.55,-87.14],["Radnor Lake State Park",36.06,-86.81],["Rock Island State Park",35.81,-85.64],["Savage Gulf State Park",35.43,-85.56],["Scott's Gulf Wilderness State Park",35.86,-85.32],["Standing Stone State Park",36.47,-85.42],["Tims Ford State Park",35.22,-86.25],
 ["Big Ridge State Park",36.24,-83.93],["Booker T. Washington State Park",35.10,-85.20],["Cherokee Trail of Tears State Park",35.40,-85.01],["Cove Lake State Park",36.31,-84.21],["Cumberland Mountain State Park",35.90,-84.99],["Cumberland Trail State Park",35.98,-84.65],["David Crockett Birthplace State Park",36.21,-82.66],["Fort Loudoun State Historic Park",35.60,-84.20],["Fort Southwest Point State Historic Park",35.87,-84.52],["Frozen Head State Park",36.13,-84.47],["Harrison Bay State Park",35.17,-85.12],["Hiwassee Scenic River State Park",35.25,-84.55],["Indian Mountain State Park",36.58,-84.14],["North Chickamauga Creek Gorge State Park",35.25,-85.22],["Norris Dam State Park",36.23,-84.11],["Ocoee River State Park",35.07,-84.50],["Panther Creek State Park",36.21,-83.40],["Red Clay State Historic Park",35.00,-84.94],["Roan Mountain State Park",36.17,-82.08],["Rocky Fork State Park",36.05,-82.55],["Sgt. Alvin C. York State Historic Park",36.54,-84.96],["Seven Islands State Birding Park",35.98,-83.69],["Sycamore Shoals State Historic Park",36.35,-82.25],["Warriors' Path State Park",36.50,-82.48]];
 
+// US National Parks, grouped by region: [name, states, lat, lon]. The list matches the NPS National Park System page
+// (nps.gov/aboutus/national-park-system.htm, "National Parks", 64 as of Dec 2026). Each park is marked at its main
+// visitor center (GPS coordinates gathered for this campaign), which for some parks is just outside the park,
+// e.g. Kobuk Valley at Kotzebue or Kenai Fjords at Seward.
+const NPR=[
+['West Coast',[
+["Channel Islands","CA",34.2481,-119.2654],["Crater Lake","OR",42.8969,-122.1342],["Death Valley","CA NV",36.4614,-116.8669],["Joshua Tree","CA",34.1353,-116.0369],["Kings Canyon","CA",36.7408,-118.9617],["Lassen Volcanic","CA",40.4361,-121.5336],["Mount Rainier","WA",46.7861,-121.735],["North Cascades","WA",48.6725,-121.2533],["Olympic","WA",48.0994,-123.4258],["Pinnacles","CA",36.4936,-121.1467],["Redwood","CA",41.2925,-124.0917],["Sequoia","CA",36.4914,-118.8253],["Yosemite","CA",37.7486,-119.5872]]],
+['Southwest',[
+["Arches","UT",38.6165,-109.6197],["Big Bend","TX",29.3283,-103.2058],["Bryce Canyon","UT",37.6401,-112.1695],["Canyonlands","UT",38.4596,-109.8211],["Capitol Reef","UT",38.2913,-111.2615],["Carlsbad Caverns","NM",32.1753,-104.4439],["Chiricahua","AZ",32.0056,-109.3578],["Grand Canyon","AZ",36.0592,-112.1092],["Great Basin","NV",39.0056,-114.2197],["Guadalupe Mountains","TX",31.8947,-104.8281],["Petrified Forest","AZ",35.0658,-109.7817],["Saguaro","AZ",32.1797,-110.7358],["White Sands","NM",32.7797,-106.1717],["Zion","UT",37.2003,-112.9872]]],
+['Rockies & Plains',[
+["Badlands","SD",43.7438,-101.9416],["Black Canyon of the Gunnison","CO",38.5542,-107.6869],["Glacier","MT",48.5162,-113.9877],["Grand Teton","WY",43.6558,-110.7169],["Great Sand Dunes","CO",37.7328,-105.5125],["Mesa Verde","CO",37.3392,-108.4119],["Rocky Mountain","CO",40.3661,-105.5586],["Theodore Roosevelt","ND",46.915,-103.5244],["Wind Cave","SD",43.5578,-103.4786],["Yellowstone","WY MT ID",44.9769,-110.6992]]],
+['Central',[
+["Cuyahoga Valley","OH",41.2623,-81.5612],["Gateway Arch","MO IL",38.6247,-90.1848],["Hot Springs","AR",34.5139,-93.0536],["Indiana Dunes","IN",41.6331,-87.0539],["Isle Royale","MI",48.1411,-88.4858],["Mammoth Cave","KY",37.1869,-86.1011],["Voyageurs","MN",48.59,-93.1558]]],
+['East',[
+["Acadia","ME",44.4092,-68.2475],["Biscayne","FL",25.49,-80.3347],["Congaree","SC",33.83,-80.8236],["Dry Tortugas","FL",24.6285,-82.8732],["Everglades","FL",25.3917,-80.5831],["Great Smoky Mountains","TN NC",35.687,-83.5372],["New River Gorge","WV",38.0686,-81.0789],["Shenandoah","VA",38.8997,-78.2036]]],
+['Alaska',[
+["Denali","AK",63.7327,-148.9173],["Gates of the Arctic","AK",66.9158,-151.5292],["Glacier Bay","AK",58.4556,-135.8825],["Katmai","AK",58.5542,-155.7836],["Kenai Fjords","AK",60.0989,-149.4422],["Kobuk Valley","AK",66.8981,-162.5969],["Lake Clark","AK",60.2006,-154.3211],["Wrangell–St. Elias","AK",62.0086,-145.3669]]],
+['Hawaii & Islands',[
+["Haleakalā","HI",20.7597,-156.2467],["Hawaiʻi Volcanoes","HI",19.4297,-155.2572],["National Park of American Samoa","AS",-14.2775,-170.6889],["Virgin Islands","VI",18.3358,-64.795]]]
+];
+// Albers USA, matching the US state paths (d3.geoAlbersUsa().scale(1300).translate([487.5,305]))
+const conic=(p0,p1,rot,ctr,k,tx,ty)=>{const R=Math.PI/180,s0=Math.sin(p0*R),n=(s0+Math.sin(p1*R))/2,c=1+s0*(2*n-s0),r0=Math.sqrt(c)/n,
+ raw=(l,f)=>{const r=Math.sqrt(c-2*n*Math.sin(f))/n;return [r*Math.sin(l*n),r0-r*Math.cos(l*n)]},C=raw(ctr[0]*R,ctr[1]*R);
+ return (lon,lat)=>{const p=raw(((lon+rot+540)%360-180)*R,lat*R);return [+(tx+k*(p[0]-C[0])).toFixed(1),+(ty-k*(p[1]-C[1])).toFixed(1)]}};
+const ALB={L:conic(29.5,45.5,96,[-0.6,38.7],1300,487.5,305),AK:conic(55,65,154,[-2,58.5],455,88.4,566.3),HI:conic(8,18,157,[-3,19.9],1300,221,580.6)};
+// American Samoa and the Virgin Islands sit in small boxes off the lower-48 map: [x, y] of each box's dot
+const ISLES={AS:[362,588],VI:[410,592]};
+const npXY=(st,lat,lon)=>ISLES[st]||(ALB[st]||ALB.L)(lon,lat);
+// Wide states can also be offered as sections in the zoom menu, e.g. CA:[['North',i=>i.lat>=37.2],['South',i=>i.lat<37.2]].
+// None need it yet: every state's parks fit with names when zoomed to the whole state.
+const SPLIT={};
+
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const short=s=>s.replace(/ State Park$/,'');
 const K=Math.cos(35.85*Math.PI/180);
@@ -192,6 +229,10 @@ const CAMPAIGNS=[
   note:'Dot positions are approximate. Cumberland Trail is a long trail, shown at one point.',
   zooms:[['All',[-90.35,-81.6]],['West',[-90.35,-87.7]],['Middle',[-88.2,-85.0]],['East',[-85.5,-81.6]]],
   items:TNP.map(([n,lat,lon])=>({id:slug(n),name:short(n),lat,lon})).sort((a,b)=>a.name.localeCompare(b.name))},
+ {id:'us-national-parks',name:'US National Parks',noun:'parks',map:'np',
+  note:'Each park is marked at its main visitor center. Tap a state to zoom in. American Samoa and the Virgin Islands are shown in boxes.',
+  regions:NPR.map(r=>r[0]),
+  items:NPR.flatMap(([region,ps])=>ps.map(([n,s,lat,lon])=>{const st=s.split(' ');return {id:slug(n),name:n,st,sub:st.join(' · '),region,lat,lon,p:npXY(st[0],lat,lon)}})).sort((a,b)=>a.name.localeCompare(b.name))},
  {id:'us-states',name:'US States',noun:'states',map:'us',note:'Alaska and Hawaii are shown as insets.',
   items:Object.keys(US).sort().map(n=>({id:slug(n),name:n}))}
 ];
@@ -237,7 +278,9 @@ function render(){
  $('t-map').setAttribute('aria-selected',isMap);$('t-list').setAttribute('aria-selected',!isMap);
  $('v-map').hidden=!isMap;$('v-list').hidden=isMap;
  let zb=isMap&&c.zooms?c.zooms.map(z=>`<button data-z="${z[0]}" aria-pressed="${S.ui.zoom===z[0]}">${z[0]}</button>`).join(''):'';
- if(isMap&&(c.map==='us'||S.ui.zoom!=='All'))zb+=`<button data-names aria-pressed="${!!S.ui.names}">Names</button>`;
+ if(isMap&&c.map==='np'){const z=S.ui.npz||'All',o=(v,l)=>`<option value="${v}"${z===v?' selected':''}>${esc(l)}</option>`;
+  zb=`<button data-npz="All" aria-pressed="${z==='All'}">All</button><select id="npz" aria-label="Zoom to a region or state">${o('All','Region or state…')}<optgroup label="Regions">${c.regions.map(r=>o('r:'+r,r)).join('')}</optgroup><optgroup label="States">${npStates(c).map(([a,n])=>o('s:'+a,`${stName(a)} (${n})`)+(SPLIT[a]||[]).map(([k,f])=>o(`s:${a}-${k}`,`${stName(a)} — ${k} (${c.items.filter(i=>i.st.includes(a)&&f(i)).length})`)).join('')).join('')}</optgroup></select>`;}
+ if(isMap&&(c.map!=='tn'||S.ui.zoom!=='All'))zb+=`<button data-names aria-pressed="${!!S.ui.names}">Names</button>`;
  $('zooms').innerHTML=zb;
  $('mapnote').textContent=(c.note?c.note+' ':'')+'Press and hold the map, then slide your finger, to see names.';
  if(isMap)drawMap(c);else drawList(c);
@@ -247,20 +290,51 @@ function render(){
 
 // Greedy label placement: try right, left, above, below; skip any that would overlap (those stay reachable by press-and-hold)
 const tag=n=>n.replace(/ State (Historic|Archaeological|Birding) Park$/,'').replace(/ Wilderness$/,'').replace(/ CCC Memorial$/,'').replace(/ Birthplace$/,' Bpl.');
-function labelsTN(list,r,minX,maxX){
+function labels(list,r,B,tg){
  const fs=r*1.9,boxes=[],out=[],ord={next:0,done:1,'':2};
- const hit=b=>b.x<minX||b.x+b.w>maxX||b.y<-6||b.y+b.h>176||boxes.some(o=>b.x<o.x+o.w&&o.x<b.x+b.w&&b.y<o.y+o.h&&o.y<b.y+b.h);
+ const hit=b=>b.x<B[0]||b.x+b.w>B[0]+B[2]||b.y<B[1]||b.y+b.h>B[1]+B[3]||boxes.some(o=>b.x<o.x+o.w&&o.x<b.x+b.w&&b.y<o.y+o.h&&o.y<b.y+b.h);
  // dots themselves are obstacles
  list.forEach(o=>boxes.push({x:o.p[0]-r,y:o.p[1]-r,w:2*r,h:2*r}));
  [...list].sort((a,b)=>ord[a.s]-ord[b.s]).forEach(o=>{
-  const t=tag(o.i.name),w=t.length*fs*.5,h=fs*1.1,[x,y]=o.p;
+  const t=tg(o.i.name),w=t.length*fs*.5,h=fs*1.1,[x,y]=o.p;
   const tries=[[x+r*1.4,y-h/2,'start'],[x-r*1.4-w,y-h/2,'start'],[x-w/2,y-r*1.3-h,'start'],[x-w/2,y+r*1.3,'start']];
   for(const [bx,by] of tries){const b={x:bx,y:by,w,h};if(!hit(b)){boxes.push(b);out.push(`<text class="lbl" x="${bx.toFixed(1)}" y="${(by+h*.8).toFixed(1)}" style="font-size:${fs.toFixed(2)}px">${esc(t)}</text>`);break}}
  });
  return out.join('');
 }
+const STN=Object.fromEntries(Object.entries(ABBR).map(([n,a])=>[a,n]));Object.assign(STN,{AS:'American Samoa',VI:'U.S. Virgin Islands'});
+const stName=a=>STN[a]||a;
+const npStates=c=>{const m={};c.items.forEach(i=>i.st.forEach(a=>{if(US[STN[a]])m[a]=(m[a]||0)+1}));return Object.entries(m).sort((a,b)=>stName(a[0]).localeCompare(stName(b[0])))};
+const BB={};const pathBox=n=>BB[n]||(BB[n]=(()=>{let a=[1e9,1e9,-1e9,-1e9];for(const m of US[n].matchAll(/(-?[\d.]+),(-?[\d.]+)/g)){const x=+m[1],y=+m[2];a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)]}return a})());
+const npTag=n=>n.replace(/^National Park of /,'').replace(/ of the Gunnison$/,'').replace(/ Mountains$/,' Mtns');
+// The part of the map a zoom shows, as [x, y, w, h], and the state it focuses on (if any)
+function npView(c,z){
+ let its=c.items,box=null,on=null;
+ if(z.startsWith('r:'))its=its.filter(i=>i.region===z.slice(2));
+ else if(z.startsWith('s:')){const [a,k]=z.slice(2).split('-'),f=k&&(SPLIT[a]||[]).find(q=>q[0]===k);on=a;its=its.filter(i=>i.st.includes(a)&&(!f||f[1](i)));
+  if(!f&&a!=='AK'&&US[STN[a]])box=pathBox(STN[a]);}
+ else return {v:[0,0,975,610],on:null};
+ if(!its.length)return {v:[0,0,975,610],on:null};
+ let [x0,y0,x1,y1]=box||[1e9,1e9,-1e9,-1e9];
+ its.forEach(i=>{x0=Math.min(x0,i.p[0]);y0=Math.min(y0,i.p[1]);x1=Math.max(x1,i.p[0]);y1=Math.max(y1,i.p[1])});
+ let w=x1-x0,h=y1-y0;const pad=Math.max(w,h)*.12+14;x0-=pad;y0-=pad;w+=2*pad;h+=2*pad;
+ if(w<h*.85){x0-=(h*.85-w)/2;w=h*.85}if(h<w*.5){y0-=(w*.5-h)/2;h=w*.5}
+ return {v:[x0,y0,w,h].map(n=>+n.toFixed(1)),on};
+}
+function drawMapNP(c,svg){
+ const z=S.ui.npz||'All',{v,on}=npView(c,z),w=v[2],r=w/100,all=z==='All';
+ svg.setAttribute('viewBox',v.join(' '));
+ const order={'':0,next:1,done:2};
+ const pts=c.items.map(i=>({i,s:st(c,i.id),p:i.p})).sort((a,b)=>order[a.s]-order[b.s]);
+ const isle=Object.entries(ISLES).map(([a,[x,y]])=>`<rect class="isle" x="${x-21}" y="${y-15}" width="42" height="23" rx="3"/><text class="cap" x="${x-18}" y="${y-8}" style="font-size:${Math.min(6.5,r*1.6).toFixed(2)}px">${a}</text>`).join('');
+ svg.innerHTML=Object.keys(US).map(n=>`<path class="st${on&&ABBR[n]!==on?' off':''}" data-st="${ABBR[n]||''}" d="${US[n]}"/>`).join('')+isle+
+  '<g>'+pts.map(o=>`<circle class="pt ${o.s}" cx="${o.p[0]}" cy="${o.p[1]}" r="${o.s?r*1.15:r*.9}"/>`).join('')+'</g>'+
+  labels(pts.filter(o=>S.ui.names||(!all&&o.s==='next')),r,v,npTag)+
+  pts.map(o=>`<circle class="hit" data-id="${o.i.id}" cx="${o.p[0]}" cy="${o.p[1]}" r="${r*(all?1.6:2.4)}"><title>${esc(o.i.name)}</title></circle>`).join('');
+}
 function drawMap(c){
  const svg=$('map');tip.hidden=true;
+ if(c.map==='np')return drawMapNP(c,svg);
  if(c.map==='us'){
   svg.setAttribute('viewBox','0 0 975 610');
   svg.innerHTML=c.items.map(i=>`<path class="st ${st(c,i.id)}" data-id="${i.id}" d="${US[i.name]}"><title>${esc(i.name)}</title></path>`).join('');
@@ -274,17 +348,20 @@ function drawMap(c){
  const order={'':0,next:1,done:2};
  const pts=c.items.map(i=>({i,s:st(c,i.id),p:px(i.lon,i.lat)})).sort((a,b)=>order[a.s]-order[b.s]);
  svg.innerHTML=`<path class="land" d="${land}"/><g>`+pts.map(o=>`<circle class="pt ${o.s}" cx="${o.p[0]}" cy="${o.p[1]}" r="${o.s?r*1.15:r*.9}"/>`).join('')+'</g>'+
-  (all?'':labelsTN(pts.filter(o=>S.ui.names||o.s==='next'),r,x0-4,x1+4))+
+  (all?'':labels(pts.filter(o=>S.ui.names||o.s==='next'),r,[x0-4,-6,w+8,182],tag))+
   pts.map(o=>`<circle class="hit" data-id="${o.i.id}" cx="${o.p[0]}" cy="${o.p[1]}" r="${r*2.4}"><title>${esc(o.i.name)}</title></circle>`).join('');
 }
 
 function drawList(c){
  const q=$('q').value.trim().toLowerCase(),f=S.ui.f;
  $('chips').innerHTML=[['all','All'],['next','Next'],['done','Done'],['','To go']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
- const rows=c.items.filter(i=>(f==='all'||st(c,i.id)===f)&&(!q||i.name.toLowerCase().includes(q)));
+ // A two-letter state abbreviation ("CA") matches that state's places only; other text matches names and full state names
+ const ab=q.length===2&&c.items.some(i=>(i.st||[]).some(a=>a.toLowerCase()===q));
+ const hasQ=i=>ab?i.st.some(a=>a.toLowerCase()===q):i.name.toLowerCase().includes(q)||(i.st||[]).some(a=>stName(a).toLowerCase().includes(q));
+ const rows=c.items.filter(i=>(f==='all'||st(c,i.id)===f)&&(!q||hasQ(i)));
  $('list').innerHTML=rows.length?rows.map(i=>{const e=P(c.id)[i.id]||{},s=e.s||'';
   const sub=[s==='done'&&e.d?'Done '+fmtD(e.d):'',e.n||''].filter(Boolean).join(' · ');
-  return `<li class="${s}" data-id="${i.id}"><button class="ck" role="checkbox" aria-checked="${s==='done'}" aria-label="Done: ${esc(i.name)}"><span></span></button><button class="nm"><b>${esc(i.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button><button class="star" aria-pressed="${s==='next'}" aria-label="Next target: ${esc(i.name)}">${STAR}</button></li>`}).join(''):'<li class="empty">Nothing here yet.</li>';
+  return `<li class="${s}" data-id="${i.id}"><button class="ck" role="checkbox" aria-checked="${s==='done'}" aria-label="Done: ${esc(i.name)}"><span></span></button><button class="nm"><b>${esc(i.name)}</b>${i.sub?`<span class="ab">${esc(i.sub)}</span>`:''}${sub?`<small>${esc(sub)}</small>`:''}</button><button class="star" aria-pressed="${s==='next'}" aria-label="Next target: ${esc(i.name)}">${STAR}</button></li>`}).join(''):'<li class="empty">Nothing here yet.</li>';
 }
 
 function syncMsg(){
@@ -302,7 +379,7 @@ let cur=null;
 function openItem(id){
  const c=camp(),i=c.items.find(x=>x.id===id);if(!i)return;cur={c,i};
  const e=P(c.id)[id]||{},s=e.s||'';
- openDlg(`<h2>${esc(i.name)}</h2><p>${esc(c.name)}</p>
+ openDlg(`<h2>${esc(i.name)}</h2><p>${esc(c.name)}${i.st?' · '+esc(i.st.map(stName).join(', ')):''}</p>
  <div class="seg"><button class="s-todo" data-s="" aria-pressed="${s===''}">To go</button><button class="s-next" data-s="next" aria-pressed="${s==='next'}">★ Next</button><button class="s-done" data-s="done" aria-pressed="${s==='done'}">✓ Done</button></div>
  <label for="fd">Date visited</label><input id="fd" type="date" value="${esc(e.d||'')}">
  <label for="fn">Notes</label><textarea id="fn" placeholder="Who went, favourite trail, campsite…">${esc(e.n||'')}</textarea>
@@ -322,12 +399,13 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeDlg()});
 $('camp').addEventListener('change',e=>{S.ui.c=e.target.value;S.ui.zoom='All';persist();render();});
 $('t-map').onclick=()=>{S.ui.view='map';persist();render()};
 $('t-list').onclick=()=>{S.ui.view='list';persist();render()};
-$('zooms').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){S.ui.zoom=b.dataset.z;persist();render();}if(e.target.closest('[data-names]')){S.ui.names=!S.ui.names;persist();render();}});
+$('zooms').addEventListener('change',e=>{if(e.target.id==='npz'){S.ui.npz=e.target.value;persist();render();}});
+$('zooms').addEventListener('click',e=>{if(e.target.closest('[data-npz]')){S.ui.npz='All';persist();render();}const b=e.target.closest('[data-z]');if(b){S.ui.zoom=b.dataset.z;persist();render();}if(e.target.closest('[data-names]')){S.ui.names=!S.ui.names;persist();render();}});
 let suppress=false;
-$('map').addEventListener('click',e=>{if(suppress){suppress=false;return}const t=e.target.closest('[data-id]');if(t)openItem(t.dataset.id)});
+$('map').addEventListener('click',e=>{if(suppress){suppress=false;return}const t=e.target.closest('[data-id]');if(t)return openItem(t.dataset.id);const s=e.target.closest('[data-st]'),c=camp();if(s&&c.map==='np'&&S.ui.npz!=='s:'+s.dataset.st&&c.items.some(i=>i.st.includes(s.dataset.st))){S.ui.npz='s:'+s.dataset.st;persist();render();}});
 // ---- Name peek: hover (mouse) or press-and-hold then slide (touch) ----
 function pick(x,y){const el=document.elementFromPoint(x,y),h=el&&el.closest&&el.closest('#map [data-id]');if(h)return h;let best=null,bd=40;$('map').querySelectorAll('circle.hit').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(d<bd){bd=d;best=c}});return best;}
-function showTip(h,x,y,touch){const c=camp(),i=h&&c.items.find(q=>q.id===h.dataset.id);if(!i){tip.hidden=true;return}const s=st(c,i.id);tip.innerHTML=`${esc(i.name)}<i>${s==='done'?'✓ done':s==='next'?'★ next':'to go'}</i>`;const r=$('mapbox').getBoundingClientRect();tip.hidden=false;const hw=tip.offsetWidth/2;tip.style.left=Math.max(hw+4,Math.min(r.width-hw-4,x-r.left))+'px';tip.style.top=Math.max(tip.offsetHeight+2,y-r.top-(touch?44:12))+'px';}
+function showTip(h,x,y,touch){const c=camp(),i=h&&c.items.find(q=>q.id===h.dataset.id);if(!i){tip.hidden=true;return}const s=st(c,i.id);tip.innerHTML=`${esc(i.name)}${i.sub?' <small>'+esc(i.sub)+'</small>':''}<i>${s==='done'?'✓ done':s==='next'?'★ next':'to go'}</i>`;const r=$('mapbox').getBoundingClientRect();tip.hidden=false;const hw=tip.offsetWidth/2;tip.style.left=Math.max(hw+4,Math.min(r.width-hw-4,x-r.left))+'px';tip.style.top=Math.max(tip.offsetHeight+2,y-r.top-(touch?44:12))+'px';}
 $('map').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showTip(pick(e.clientX,e.clientY),e.clientX,e.clientY,false)});
 $('map').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.hidden=true});
 let lp=null,active=false,hideT;

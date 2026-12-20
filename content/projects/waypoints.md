@@ -12,11 +12,15 @@ as done, starred as a next target, or still to go.
 
 ## Features
 
-- Switch between campaigns from a drop-down: Tennessee State Parks (66 parks)
-  and US States (50 states plus DC)
+- Switch between campaigns from a drop-down: Tennessee State Parks (66 parks),
+  US National Parks (64 parks) and US States (50 states plus DC)
 - List view with checkboxes, next-target stars, search, and filters
 - Map view colored by status, with zoom to West / Middle / East Tennessee
   and press-and-hold to see names
+- National parks can be zoomed by region (West Coast, Southwest, Rockies &
+  Plains, Central, East, Alaska, Hawaii & Islands) or by state: pick one from
+  the menu or tap a state on the map. Each park shows its state, in the list
+  and on the map
 - Visit dates and notes for each place
 - Progress stays on your device, with a saved file as your backup
 - Works on iPhone as a Home Screen app
@@ -47,9 +51,18 @@ saved yet. The file is plain JSON, so you can also read it on a computer.
 
 ## Status
 
-Current version: **v1.0.0**
+Current version: **v2.0.0**
 
-In progress. Tennessee park map positions are approximate.
+In progress. Tennessee park map positions are approximate. National parks are
+marked at their main visitor center, which for a few parks (mostly in Alaska)
+is in a nearby town just outside the park. American Samoa and the Virgin
+Islands are shown in small boxes beside Hawaii.
+
+### Versions
+
+- **v2.0.0**: adds the US National Parks campaign (all 64 parks, including
+  Chiricahua, added in October 2026), each marked at its visitor center.
+- **v1.0.0**: Tennessee State Parks and US States campaigns.
 
 To do:
 
